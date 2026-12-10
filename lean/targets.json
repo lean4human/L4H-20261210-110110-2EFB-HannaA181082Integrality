@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110110-2EFB-HannaA181082Integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "In the ring of rational formal power series $\\mathbb{Q}[[x]], define\n\\[L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.\\]\nIs $a_m\\in\\mathbb{Z}$ for every $m\\in\\mathbb{N}$?",
+          "title": "Hanna's OEIS A181082 integrality conjecture",
+          "value": "The conjecture asks whether a formal exponential whose logarithm is built from variable binomial powers has integer coefficients in every degree. An affirmative answer places the entire series in $\\mathbb{Z}[[x]]$."
+        },
+        "zh": {
+          "statement": "在有理数域上的形式幂级数环 $\\mathbb{Q}[[x]] 中，定义\n\\[L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.\\]\n是否对每个 $m\\in\\mathbb{N}$ 都有 $a_m\\in\\mathbb{Z}$？",
+          "title": "Hanna 的 OEIS A181082 整系数猜想",
+          "value": "猜想研究由变指数的二项式系数幂构成形式对数时，其形式指数的各次系数是否均为整数。肯定答案意味着整个级数属于 $\\mathbb{Z}[[x]]$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A181082, NAME (generating function), first and sole COMMENTS line (integrality conjecture), OFFSET (0,3), and AUTHOR (Paul D. Hanna, October 2, 2010).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna contributed OEIS A181082 on October 2, 2010. TrureTuring records a complete Lean proof of the original all-degree integrality conjecture in D5.S1.Recurrence.Algebraic.HannaA181082Integrality.result at fixed revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The archive records a bounded literature check with worldwide literature completeness and independent priority unverified.",
+        "revision": "f366745e764e8abdbd9877b013043695b14191ff",
+        "sha256": "e712d4ee29d7f287cabf565f489915c2624739c7b1912c8c4b090bd00b1fd877"
+      },
+      "state": "preparing",
+      "target_digest": "a4e973193b34e262a98a5e784c27e79160877b0c4b1f797120b93aaf6d90812d"
+    }
+  }
 }
