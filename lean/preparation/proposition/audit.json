@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inner range includes k equal to zero and k equal to n. At degree zero the guard excludes every summand.",
+      "clause": "logarithm",
+      "conclusion": "The Lean coefficient sum agrees with the degree-m coefficient of the source sum inside the formal exponential.",
+      "definitions": "The natural binomial coefficient is cast to the rationals and raised to n plus k before division by the rational image of n.",
+      "dependencies": "Mathlib’s coefficient constructor turns the finite rational sums into the ordinary formal series used as the inner argument.",
+      "hypotheses": "Positivity of n comes from the lower limit of Hanna’s outer sum. Each admissible pair has n at most m, so the finite range contains it.",
+      "nonvacuity": "The summand for n equal to one and k equal to zero occurs at degree one. Every degree gives a defined finite coefficient.",
+      "quantifiers": "For each natural degree m, the positive outer index n and the inner index k from zero through n contribute when n plus k equals m.",
+      "scope_and_credit": "The exponent n plus k and the bounds are from Paul D. Hanna’s A181082 NAME. The adjoining entries specify different exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the exponential constant is one because the constant of the inner series vanishes.",
+      "clause": "exponential",
+      "conclusion": "The resulting series is the source generating function and its ordinary degree-m coefficient is Hanna’s sequence term of index m.",
+      "definitions": "The first argument of PowerSeries.subst is the logarithm. The second is the rational formal exponential, which is composed with that logarithm.",
+      "dependencies": "The definition uses the preceding rational logarithm and Mathlib’s formal exponential and composition.",
+      "hypotheses": "The vanishing constant coefficient of the inner series follows from the positive outer index and justifies its formal substitution.",
+      "nonvacuity": "The two formal series exist over the rationals and their composition defines every sequence coefficient beginning at degree zero.",
+      "quantifiers": "The ordinary expansion of the exponential runs over every nonnegative degree, in keeping with the stated offset zero.",
+      "scope_and_credit": "Hanna’s NAME contains the exponential of the literal sum, and the EXAMPLE displays the beginning of its ordinary expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every degree-zero logarithm summand is excluded by the guard. The exponential constant supplies the term at offset zero.",
+      "clause": "constant_terms",
+      "conclusion": "The vanishing logarithm constant gives exponential constant one, which equals the rational image of the integer one.",
+      "definitions": "The degree-zero logarithm coefficient uses the same finite diagonal as every other degree, and the exponential is its formal composition.",
+      "dependencies": "The calculation uses the source index bounds and the constant coefficient of the Mathlib rational formal exponential.",
+      "hypotheses": "Positive n and n plus k equal to zero cannot both hold for natural k. The inner constant therefore vanishes by construction.",
+      "nonvacuity": "The first sequence coefficient has the concrete integer witness one and higher coefficients are defined by the same series.",
+      "quantifiers": "Degree zero is a natural index and lies in the same universal assertion as the positive degrees.",
+      "scope_and_credit": "The manuscript’s boundary case agrees with Hanna’s EXAMPLE, whose first term is one, and the zero starting index in OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier includes degree zero with witness one, as well as every positive degree with its own witness.",
+      "clause": "integrality",
+      "conclusion": "Equality of the rational coefficient with an integer cast exactly states that the corresponding sequence term is an integer.",
+      "definitions": "PowerSeries.coeff takes the ordinary coefficient of the exponential. The witness is an integer cast into the rationals.",
+      "dependencies": "The frozen proposition depends on the two formal series definitions. The separate pinned theorem proves this all-degree claim.",
+      "hypotheses": "The only restriction on m is its natural-number type. The source index bounds enter the series definition itself.",
+      "nonvacuity": "The assertion makes an arithmetic demand on defined coefficients at every index of the ordinary sequence.",
+      "quantifiers": "For every natural degree m there exists an integer witness for that particular coefficient, with no cutoff.",
+      "scope_and_credit": "Paul D. Hanna’s only COMMENTS line poses integrality of the entire sequence. The fixed Trureturing result supplies the positive resolution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "38083d4f11ee3504eaad5a8ff0b24846a4ee4df0fd344756e225a47322150906",
+  "repository": "lean4human/L4H-20261210-110110-2EFB-HannaA181082Integrality",
+  "reviewer_operation": "site-review-IX6_DN-FY2VaB7ZmXg0VCIviJFc5_nJpMnD4qdpYjq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived OEIS NAME gives the generating function and the sole COMMENTS line asks whether the entire sequence consists of integers. OFFSET and EXAMPLE establish the starting degree and constant term. The four audited clauses cover the full logarithm, formal exponential, constant terms, and all-degree integer-image conclusion. AUTHOR identifies Paul D. Hanna. The two independently posed variants use different exponents.",
+  "source_digest": "4a53941796d00eb874359ce84e48696d4503cbd921f8a1a900efe1f2adb2b181",
+  "target_id": "proposition"
+}

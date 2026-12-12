@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k}\\frac{x^{n+k}}{n}",
+      "id": "logarithm",
+      "lean_fragment": "noncomputable def hannaA181082Logarithm : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (n + 1),\n        if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (n + k) / (n : ℚ)\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.",
+      "id": "exponential",
+      "lean_fragment": "noncomputable def hannaA181082Series : PowerSeries ℚ :=\n  PowerSeries.subst hannaA181082Logarithm (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular $L(0)=0$, so the formal exponential is defined. The conjecture concerns ordinary coefficients in every nonnegative degree, including $a_0=1$.",
+      "id": "constant_terms",
+      "lean_fragment": "  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (n + 1),\n        if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (n + k) / (n : ℚ)\n        else 0\n\nnoncomputable def hannaA181082Series : PowerSeries ℚ :=\n  PowerSeries.subst hannaA181082Logarithm (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $a_m\\in\\mathbb{Z}$ for every $m\\in\\mathbb{N}$?",
+      "id": "integrality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m hannaA181082Series = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-55e189140ef1debe022a4d425902a5fa537184b8",
+  "reading": {
+    "en": {
+      "contribution": "The manuscript writes the generating function as a formal series and Lean states its coefficientwise integrality with an integer witness for each natural degree.",
+      "credit": "Paul D. Hanna posed the conjecture in the On-Line Encyclopedia of Integer Sequences in October 2010. Trureturing records a full Lean proof of the conjecture.",
+      "motivation": "Hanna asks whether the formal exponential of a rational series made from binomial powers has integer coefficients in every degree, including the constant term.",
+      "statement": "In the ring of rational formal power series $\\mathbb{Q}[[x]]$, define\n\\[L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.\\]\nIs $a_m\\in\\mathbb{Z}$ for every $m\\in\\mathbb{N}$?",
+      "title": "Hanna's OEIS A181082 integrality conjecture"
+    },
+    "zh": {
+      "contribution": "原稿用有理系数形式幂级数写出生成函数。Lean 目标要求对每个自然数次数都存在一个整数，在有理数中等于该次系数。",
+      "credit": "Paul D. Hanna 于 2010 年 10 月在整数数列在线百科全书提出整系数猜想。Trureturing 记录了覆盖原猜想全部次数的 Lean 证明。",
+      "motivation": "Hanna 问一个由二项式系数的幂构成的有理系数形式幂级数取形式指数后，从常数项起的各次系数是否都是整数。",
+      "statement": "在有理数域上的形式幂级数环 $\\mathbb{Q}[[x]]$ 中，定义\n\\[L(x)=\\sum_{n=1}^{\\infty}\\sum_{k=0}^{n}\\binom{n}{k}^{n+k}\\frac{x^{n+k}}{n},\\qquad A(x)=\\exp(L(x))=\\sum_{m=0}^{\\infty}a_m x^m.\\]\n是否对每个 $m\\in\\mathbb{N}$ 都有 $a_m\\in\\mathbb{Z}$？",
+      "title": "Hanna 的 OEIS A181082 整系数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110110-2EFB-HannaA181082Integrality",
+  "review_scope": {
+    "boundary_cases": "The inner range includes both endpoints. At degree zero the logarithm coefficient is zero and the exponential coefficient is one.",
+    "correspondence": {
+      "conclusion": "For every natural degree the ordinary coefficient of the exponential equals the rational image of some integer.",
+      "correspondence": "The target preserves the binomial exponent, the degree diagonal, the denominator, the order of composition, and the all-degree quantifier.",
+      "definitions": "The finite degree diagonal supplies the coefficients of the rational formal logarithm. Substitution into the rational formal exponential gives the generating function.",
+      "hypotheses": "The outer index is positive and the inner index ranges from zero through the outer index. These bounds define the logarithm and the integrality assertion is unconditional.",
+      "reviewer": "site-review-IX6_DN-FY2VaB7ZmXg0VCIviJFc5_nJpMnD4qdpYjq0",
+      "scope": "The statement covers the single conjecture in A181082. The neighboring A181080 and A181084 conjectures use distinct binomial exponents.",
+      "source_statement": "The NAME and sole COMMENTS line specify Hanna’s literal formal exponential and ask whether the entire sequence consists of integers."
+    },
+    "dependencies": "The target uses Mathlib formal power series and finite sums. The proof cites the fixed Trureturing result for the same series and proposition.",
+    "domains": "The indices and degrees are natural numbers and the outer sum selects positive indices. Both formal series are rational and the witnesses are integers.",
+    "nonvacuity": "The construction defines every coefficient. The constant term has witness one and each positive degree is subject to the same arithmetic demand.",
+    "preparer": "site-publication-55e189140ef1debe022a4d425902a5fa537184b8",
+    "reviewer": "site-review-IX6_DN-FY2VaB7ZmXg0VCIviJFc5_nJpMnD4qdpYjq0",
+    "source_sha256": "4a53941796d00eb874359ce84e48696d4503cbd921f8a1a900efe1f2adb2b181",
+    "target_digest": "a4e973193b34e262a98a5e784c27e79160877b0c4b1f797120b93aaf6d90812d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A181082, NAME (generating function), first and sole COMMENTS line (integrality conjecture), OFFSET (0,3), and AUTHOR (Paul D. Hanna, October 2, 2010).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the integrality conjecture in his OEIS contribution dated October 2, 2010. Trureturing records a complete Lean proof of the original conjecture in every degree. The archive documents a bounded literature check.",
+    "revision": "55e189140ef1debe022a4d425902a5fa537184b8",
+    "sha256": "4a53941796d00eb874359ce84e48696d4503cbd921f8a1a900efe1f2adb2b181"
+  },
+  "source_digest": "4a53941796d00eb874359ce84e48696d4503cbd921f8a1a900efe1f2adb2b181",
+  "sources": {
+    "README.md": {
+      "sha256": "4a53941796d00eb874359ce84e48696d4503cbd921f8a1a900efe1f2adb2b181"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset PowerSeries\n\nnoncomputable def hannaA181082Logarithm : PowerSeries ℚ :=\n  PowerSeries.mk fun m =>\n    ∑ n ∈ Finset.range (m + 1),\n      ∑ k ∈ Finset.range (n + 1),\n        if 0 < n ∧ n + k = m then\n          ((n.choose k : ℕ) : ℚ) ^ (n + k) / (n : ℚ)\n        else 0\n\nnoncomputable def hannaA181082Series : PowerSeries ℚ :=\n  PowerSeries.subst hannaA181082Logarithm (PowerSeries.exp ℚ)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ z : ℤ, PowerSeries.coeff m hannaA181082Series = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "a4e973193b34e262a98a5e784c27e79160877b0c4b1f797120b93aaf6d90812d"
+  },
+  "target_id": "proposition"
+}
