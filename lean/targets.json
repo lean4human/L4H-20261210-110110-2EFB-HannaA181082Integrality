@@ -24,6 +24,30 @@
           "value": "猜想问由二项式系数的幂构成的级数取形式指数后，每一次的系数是否都是整数。肯定答案意味着所得形式幂级数的系数全部为整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The inner range includes both endpoints. At degree zero the logarithm coefficient is zero and the exponential coefficient is one.",
+        "correspondence": {
+          "conclusion": "For every natural degree the ordinary coefficient of the exponential equals the rational image of some integer.",
+          "correspondence": "The target preserves the binomial exponent, the degree diagonal, the denominator, the order of composition, and the all-degree quantifier.",
+          "definitions": "The finite degree diagonal supplies the coefficients of the rational formal logarithm. Substitution into the rational formal exponential gives the generating function.",
+          "hypotheses": "The outer index is positive and the inner index ranges from zero through the outer index. These bounds define the logarithm and the integrality assertion is unconditional.",
+          "reviewer": "site-review-IX6_DN-FY2VaB7ZmXg0VCIviJFc5_nJpMnD4qdpYjq0",
+          "scope": "The statement covers the single conjecture in A181082. The neighboring A181080 and A181084 conjectures use distinct binomial exponents.",
+          "source_statement": "The NAME and sole COMMENTS line specify Hanna’s literal formal exponential and ask whether the entire sequence consists of integers."
+        },
+        "dependencies": "The target uses Mathlib formal power series and finite sums. The proof cites the fixed Trureturing result for the same series and proposition.",
+        "domains": "The indices and degrees are natural numbers and the outer sum selects positive indices. Both formal series are rational and the witnesses are integers.",
+        "evidence": {
+          "audit_sha256": "63f0ab9758ca6ef253761e9a36beb42fdec9d73d1951792f9e055ffc4e349e1a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38083d4f11ee3504eaad5a8ff0b24846a4ee4df0fd344756e225a47322150906"
+        },
+        "nonvacuity": "The construction defines every coefficient. The constant term has witness one and each positive degree is subject to the same arithmetic demand.",
+        "preparer": "site-publication-55e189140ef1debe022a4d425902a5fa537184b8",
+        "reviewer": "site-review-IX6_DN-FY2VaB7ZmXg0VCIviJFc5_nJpMnD4qdpYjq0",
+        "source_sha256": "4a53941796d00eb874359ce84e48696d4503cbd921f8a1a900efe1f2adb2b181",
+        "target_digest": "a4e973193b34e262a98a5e784c27e79160877b0c4b1f797120b93aaf6d90812d"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "55e189140ef1debe022a4d425902a5fa537184b8",
         "sha256": "4a53941796d00eb874359ce84e48696d4503cbd921f8a1a900efe1f2adb2b181"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a4e973193b34e262a98a5e784c27e79160877b0c4b1f797120b93aaf6d90812d"
     }
   }
